@@ -1,1 +1,0 @@
-# vela-sanctuary-demo
