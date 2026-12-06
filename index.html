@@ -6,520 +6,285 @@
 <title>Vela Sanctuary — Baa Atoll</title>
 <meta name="description" content="Vela Sanctuary is a boutique hotel in Baa Atoll, Maldives. Beachfront pool villas, overwater suites and private sandbank dining.">
 <meta name="theme-color" content="#0B1B20">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#0B1B20;
-  --ink-2:#12292F;
-  --ivory:#F5F0E4;
-  --ivory-2:#E9E2D1;
-  --muted:rgba(245,240,228,.62);
-  --accent:#E8B76F;
-  --accent-ink:#1A1206;
-  --display:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --ease:cubic-bezier(.22,.8,.2,1);
-  --safe-b:env(safe-area-inset-bottom,0px);
-}
+@property --c1{syntax:"<color>";inherits:true;initial-value:#0B1B20}
+@property --c2{syntax:"<color>";inherits:true;initial-value:#16363A}
+@property --a{syntax:"<color>";inherits:true;initial-value:#FFC76B}
+@property --g{syntax:"<color>";inherits:true;initial-value:#3FE0D0}
+:root{--c1:#0B1B20;--c2:#16363A;--a:#FFC76B;--g:#3FE0D0;--ai:#1A1206;--ivory:#F5F0E4;--muted:rgba(245,240,228,.64);
+--disp:"Fraunces","Iowan Old Style",Georgia,serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.22,.8,.2,1);
+transition:--c1 1.3s,--c2 1.3s,--a 1.3s,--g 1.3s}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--ink);color:var(--ivory);font-family:var(--body);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ---------- Floating pill nav ---------- */
-.nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);z-index:50;
-  width:min(calc(100% - 24px),760px);display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:7px 7px 7px 20px;border-radius:999px;background:rgba(11,27,32,.55);
-  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
-  border:1px solid rgba(245,240,228,.14)}
-.brand{font-family:var(--display);font-weight:500;font-size:1.15rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
-.nav ul{display:none;list-style:none;gap:26px;font-size:.9rem;font-weight:500}
-.nav ul a{text-decoration:none;opacity:.75;transition:opacity .2s}
-.nav ul a:hover{opacity:1}
-.btn-reserve{background:var(--ivory);color:var(--ink);font-weight:700;font-size:.9rem;padding:11px 22px;border-radius:999px;
-  transition:background .5s var(--ease),transform .2s var(--ease)}
-.btn-reserve:hover{background:var(--accent)}
-.btn-reserve:active{transform:scale(.96)}
+body{background:var(--c1);color:var(--ivory);font-family:var(--body);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(90% 60% at 15% 0%,color-mix(in srgb,var(--a) 30%,transparent),transparent 60%),radial-gradient(80% 60% at 95% 45%,color-mix(in srgb,var(--g) 24%,transparent),transparent 62%),linear-gradient(180deg,var(--c1),var(--c2) 55%,var(--c1))}
+.bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--a),var(--g));box-shadow:0 0 14px var(--a)}
+.cur{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;z-index:-1;pointer-events:none;opacity:0;border-radius:50%;
+background:radial-gradient(circle,color-mix(in srgb,var(--g) 30%,transparent),transparent 65%);mix-blend-mode:screen;transition:opacity .4s}
+/* nav */
+.nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);z-index:80;width:min(calc(100% - 24px),760px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 7px 7px 20px;border-radius:999px;background:rgba(8,20,24,.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(245,240,228,.15)}
+.brand{font-family:var(--disp);font-size:1.15rem;text-decoration:none;white-space:nowrap}
+.nav ul{display:none;list-style:none;gap:26px;font-size:.9rem;font-weight:500}.nav ul a{text-decoration:none;opacity:.75}.nav ul a:hover{opacity:1}
+.btn{display:inline-block;font-weight:700;border-radius:999px;transition:background .6s,box-shadow .3s,color .3s;will-change:transform}
+.btn-r{background:var(--ivory);color:#0B1B20;font-size:.9rem;padding:11px 22px}.btn-r:hover{background:var(--a)}
+.btn-m{background:var(--a);color:var(--ai);padding:14px 26px;box-shadow:0 0 0 0 var(--a)}.btn-m:hover{box-shadow:0 0 30px -2px var(--a)}
 @media(min-width:720px){.nav ul{display:flex}}
-
-/* ---------- Hero ---------- */
-.hero{position:relative;min-height:100svh;padding:96px 20px 28px;display:flex;flex-direction:column;align-items:center;overflow:hidden;
-  background:radial-gradient(120% 70% at 50% 28%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 62%),var(--ink);
-  transition:background .8s var(--ease)}
-.stage{position:relative;width:100%;max-width:1100px;flex:1;display:grid;place-items:center;min-height:430px}
-.giant{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:700;
-  font-size:clamp(7.5rem,40vw,25rem);line-height:.8;letter-spacing:-.03em;color:rgba(245,240,228,.17);user-select:none;pointer-events:none;
-  white-space:nowrap;font-variation-settings:"opsz" 144;animation:drift 18s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-52%) scale(1.03)}}
-.frame{position:relative;z-index:2;width:min(70vw,380px);aspect-ratio:3/4;max-height:58svh;border-radius:999px 999px 28px 28px;overflow:hidden;
-  background:linear-gradient(160deg,var(--ink-2),#0a2a33);box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(245,240,228,.12)}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);
-  transition:opacity .9s var(--ease),transform 1.4s var(--ease)}
-.frame img.on{opacity:1;transform:scale(1)}
-.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,27,32,.55),transparent 45%);pointer-events:none}
-.tag{position:absolute;z-index:3;left:50%;bottom:6%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);
-  font-weight:700;font-size:.82rem;padding:8px 16px;border-radius:999px;white-space:nowrap;transition:background .6s var(--ease)}
-.headline{position:relative;z-index:3;text-align:center;margin:18px 0 6px;max-width:30ch}
-.headline h1{font-family:var(--display);font-weight:300;font-size:clamp(1.7rem,5.4vw,2.7rem);line-height:1.1;letter-spacing:-.01em}
+/* hero */
+.hero{position:relative;min-height:100svh;padding:96px 20px 28px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.stage{position:relative;width:100%;max-width:1100px;flex:1;display:grid;place-items:center;min-height:440px;perspective:1000px}
+.giant{position:absolute;inset:0;overflow:visible;pointer-events:none;user-select:none}
+.row{position:absolute;left:0;white-space:nowrap;font-family:var(--disp);font-weight:700;font-size:clamp(6.5rem,31vw,21rem);line-height:.85;letter-spacing:-.03em;will-change:transform}
+.r1{top:6%;color:rgba(245,240,228,.16)}.r2{top:44%;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--a) 55%,transparent)}
+.frame{position:relative;z-index:2;width:min(70vw,380px);aspect-ratio:3/4;max-height:58svh;will-change:transform;transform-style:preserve-3d}
+.inner{position:absolute;inset:0;border-radius:999px 999px 28px 28px;overflow:hidden;background:linear-gradient(160deg,#12292F,#0a2a33);box-shadow:0 50px 100px -30px rgba(0,0,0,.75),0 0 60px -10px var(--a),0 0 0 1px rgba(245,240,228,.15)}
+.inner img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}.inner img.on{opacity:1}
+.inner::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,20,24,.55),transparent 45%)}
+.tag{position:absolute;z-index:3;left:50%;bottom:7%;transform:translateX(-50%) translateZ(60px);background:var(--a);color:var(--ai);font-weight:700;font-size:.82rem;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.headline{position:relative;z-index:3;text-align:center;margin:18px 0 6px;max-width:28ch}
+.headline h1{font-family:var(--disp);font-weight:300;font-size:clamp(1.7rem,5.4vw,2.7rem);line-height:1.1;letter-spacing:-.01em}
 .headline p{margin-top:10px;color:var(--muted);font-size:.95rem}
-
-/* ---------- Switcher ---------- */
+.w{display:inline-block;opacity:0;transform:translateY(60%) rotate(5deg);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.in .w,.w.in{opacity:1;transform:none}
 .dock{position:relative;z-index:3;width:100%;max-width:1100px;margin-top:18px;display:grid;gap:12px}
-.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;-webkit-overflow-scrolling:touch}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;padding:11px 18px;border-radius:999px;border:1px solid rgba(245,240,228,.22);font-weight:600;font-size:.88rem;
-  white-space:nowrap;transition:background .4s var(--ease),color .4s,border-color .4s}
-.tab:hover{border-color:var(--accent)}
-.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.info{display:grid;gap:16px;padding:20px;border-radius:26px;background:rgba(245,240,228,.07);border:1px solid rgba(245,240,228,.12);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.info-head h2{font-family:var(--display);font-weight:500;font-size:1.5rem;line-height:1.15}
-.info-head p{color:var(--muted);font-size:.92rem;margin-top:6px;max-width:52ch}
-.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.spec{padding:12px 14px;border-radius:16px;background:rgba(11,27,32,.5)}
-.spec b{display:block;font-family:var(--display);font-weight:500;font-size:1.25rem;color:var(--accent);transition:color .6s}
-.spec span{font-size:.8rem;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:11px 18px;border-radius:999px;border:1px solid rgba(245,240,228,.25);font-weight:600;font-size:.88rem;white-space:nowrap;transition:all .4s}
+.tab:hover{border-color:var(--a)}.tab[aria-selected=true]{background:var(--a);color:var(--ai);border-color:var(--a);box-shadow:0 0 24px -4px var(--a)}
+/* glass */
+.glass{position:relative;border-radius:26px;background:rgba(245,240,228,.07);border:1px solid rgba(245,240,228,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);--mx:50%;--my:50%;transition:transform .25s var(--ease)}
+.glass::after,.cell::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .3s;
+background:radial-gradient(240px circle at var(--mx) var(--my),var(--a),var(--g) 45%,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass:hover::after,.cell:hover::after{opacity:1}
+.glass::before,.cell::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx) var(--my),color-mix(in srgb,var(--a) 20%,transparent),transparent 70%)}
+.glass:hover::before,.cell:hover::before{opacity:1}
+.info{display:grid;gap:16px;padding:20px}
+.info h2{font-family:var(--disp);font-weight:500;font-size:1.5rem;line-height:1.15}.info p{color:var(--muted);font-size:.92rem;margin-top:6px;max-width:52ch}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.spec{padding:12px 14px;border-radius:16px;background:rgba(8,20,24,.5)}
+.spec b{display:block;font-family:var(--disp);font-weight:500;font-size:1.2rem;color:var(--a)}.spec span{font-size:.8rem;color:var(--muted)}
 .rate{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.rate-n{font-family:var(--display);font-size:2.4rem;line-height:1;font-weight:500}
-.rate-n small{font-family:var(--body);font-size:.82rem;color:var(--muted);font-weight:500;margin-left:6px}
-.fade{transition:opacity .25s,transform .25s var(--ease)}
-.fade.out{opacity:0;transform:translateY(6px)}
-.btn-main{background:var(--accent);color:var(--accent-ink);font-weight:700;padding:14px 26px;border-radius:999px;transition:background .6s var(--ease),transform .2s}
-.btn-main:active{transform:scale(.97)}
-@media(min-width:860px){
-  .hero{padding:110px 40px 40px}
-  .frame{width:min(34vw,400px)}
-  .info{grid-template-columns:1.3fr 1.4fr auto;align-items:center;padding:24px 28px}
-  .specs{grid-template-columns:repeat(4,1fr)}
-  .rate{flex-direction:column;align-items:flex-end}
-}
-
-/* ---------- Bento ---------- */
-.section{padding:84px 20px;max-width:1100px;margin:0 auto}
-.section-head{margin-bottom:30px;max-width:22ch}
-.section-head h2{font-family:var(--display);font-weight:300;font-size:clamp(2rem,7vw,3.4rem);line-height:1.04;letter-spacing:-.015em}
-.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.cell{border-radius:28px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px;position:relative;overflow:hidden}
-.cell.dark{background:var(--ink-2);border:1px solid rgba(245,240,228,.1)}
-.cell.ivory{background:var(--ivory);color:var(--ink)}
-.cell.photo{background:#0a2a33 center/cover no-repeat;color:var(--ivory)}
-.cell.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,27,32,.85),rgba(11,27,32,.1) 70%)}
-.cell.photo>*{position:relative}
-.cell.accent{background:var(--accent);color:var(--accent-ink);transition:background .8s var(--ease)}
-.big{font-family:var(--display);font-weight:500;font-size:clamp(2.8rem,12vw,4.6rem);line-height:.95;letter-spacing:-.02em}
-.cell p{font-size:.9rem;max-width:26ch}
-.cell.dark p{color:var(--muted)}
+.rn{font-family:var(--disp);font-size:2.4rem;line-height:1;font-weight:500;text-shadow:0 0 28px var(--a)}.rn small{font-family:var(--body);font-size:.82rem;color:var(--muted);margin-left:6px;text-shadow:none}
+.fade{transition:opacity .25s,transform .25s}.fade.out{opacity:0;transform:translateY(8px)}
+@media(min-width:860px){.hero{padding:110px 40px 40px}.frame{width:min(34vw,400px)}.info{grid-template-columns:1.3fr 1.4fr auto;align-items:center;padding:24px 28px}.specs{grid-template-columns:repeat(4,1fr)}.rate{flex-direction:column;align-items:flex-end}}
+/* sections */
+.sec{padding:80px 20px;max-width:1100px;margin:0 auto}
+.sh{margin-bottom:30px;max-width:20ch}.sh h2{font-family:var(--disp);font-weight:300;font-size:clamp(2rem,7vw,3.4rem);line-height:1.04;letter-spacing:-.015em}
+.rv{opacity:0;transform:translateY(46px) rotateX(-10deg);transform-origin:50% 100%;transition:opacity .9s var(--ease),transform 1s var(--ease)}.rv.in{opacity:1;transform:none}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;perspective:1000px}
+.cell{position:relative;border-radius:28px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px;overflow:hidden;min-width:0;--mx:50%;--my:50%;transition:transform .25s var(--ease),opacity .9s var(--ease)}
+.cell.d{background:rgba(18,41,47,.8);border:1px solid rgba(245,240,228,.1)}.cell.iv{background:#F5F0E4;color:#0B1B20}.cell.ac{background:var(--a);color:var(--ai)}
+.cell.ph{background:#0a2a33 center/cover;border:1px solid rgba(245,240,228,.1)}
+.cell>*{position:relative}.big{font-family:var(--disp);font-weight:500;font-size:clamp(2.6rem,11vw,4.4rem);line-height:.95;letter-spacing:-.02em}
+.big.s{font-size:clamp(1.35rem,5.4vw,2rem);line-height:1.05;overflow-wrap:anywhere;hyphens:auto}
+.cell p{font-size:.9rem;max-width:26ch;overflow-wrap:anywhere}.cell.d p,.cell.ph p{color:var(--muted)}.cell.iv p{color:rgba(11,27,32,.7)}
 .wide{grid-column:span 2}
-@media(min-width:860px){
-  .bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto)}
-  .wide{grid-column:span 2}
-  .tall{grid-row:span 2}
-  .cell{padding:26px}
-}
-
-/* ---------- Closing ---------- */
-.closing{padding:40px 20px calc(110px + var(--safe-b));text-align:center}
-.closing h2{font-family:var(--display);font-weight:300;font-size:clamp(2rem,7vw,3.6rem);line-height:1.05;max-width:16ch;margin:0 auto 24px}
-footer{padding:0 20px calc(30px + var(--safe-b));text-align:center;color:var(--muted);font-size:.82rem}
-
-/* ---------- Drawer ---------- */
-.scrim{position:fixed;inset:0;z-index:60;background:rgba(4,12,15,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-.scrim.open{opacity:1;visibility:visible}
-.drawer{position:fixed;z-index:61;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:560px;max-height:92svh;overflow-y:auto;
-  background:var(--ivory);color:var(--ink);border-radius:30px 30px 0 0;padding:12px 22px calc(24px + var(--safe-b));
-  transform:translateY(105%);visibility:hidden;transition:transform .55s var(--ease),visibility .55s}
-.drawer.open{transform:none;visibility:visible}
-.grab{width:44px;height:5px;border-radius:9px;background:rgba(11,27,32,.2);margin:0 auto 16px}
-.drawer h2{font-family:var(--display);font-weight:500;font-size:1.7rem;line-height:1.1}
-.drawer .sub{color:rgba(11,27,32,.65);font-size:.92rem;margin:6px 0 18px}
-.close{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(11,27,32,.08);font-size:1.2rem;line-height:1}
-.field{margin-bottom:16px}
-.field>label,.field>.lab{display:block;font-weight:700;font-size:.85rem;margin-bottom:7px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:10px 15px;border-radius:999px;border:1.5px solid rgba(11,27,32,.2);font-weight:600;font-size:.85rem;transition:all .25s}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
-.drawer input[type=date],.drawer input[type=text]{width:100%;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(11,27,32,.2);background:#fff9;
-  font:inherit;color:var(--ink);min-height:50px}
-.drawer input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stepper{display:flex;align-items:center;justify-content:space-between;border:1.5px solid rgba(11,27,32,.2);border-radius:16px;padding:5px;min-height:50px}
-.stepper button{width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--ivory);font-size:1.2rem;font-weight:700}
-.stepper button:disabled{opacity:.3;cursor:not-allowed}
-.stepper output{font-weight:700;font-size:1.05rem}
-.preview{background:var(--ink);color:var(--ivory);border-radius:20px;padding:16px;font-size:.88rem;white-space:pre-wrap;line-height:1.5;margin-bottom:16px}
-.preview em{display:block;font-style:normal;color:var(--muted);font-size:.75rem;margin-bottom:6px}
-.total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px}
-.send{width:100%;background:#1FA855;color:#fff;font-weight:700;padding:16px;border-radius:999px;font-size:1rem;display:flex;align-items:center;justify-content:center;gap:10px}
-.send:active{transform:scale(.98)}
-.err{color:#B3261E;font-size:.82rem;margin-top:6px;min-height:1em}
+@media(min-width:860px){.bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto)}.tall{grid-row:span 2}.cell{padding:26px}}
+/* configurator */
+.cfg{display:grid;gap:14px}.cfg .glass{padding:22px}
+.ctl{margin-bottom:22px}.ctl .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-weight:600}.ctl output{font-family:var(--disp);font-size:1.6rem;color:var(--a);text-shadow:0 0 18px var(--a)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:9px;outline:0;background:linear-gradient(90deg,var(--a),var(--g)) 0/var(--p,0%) 100% no-repeat,rgba(245,240,228,.15)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--ivory);border:3px solid var(--a);box-shadow:0 0 18px var(--a),0 0 36px -4px var(--g);cursor:grab}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ivory);border:3px solid var(--a);box-shadow:0 0 18px var(--a);cursor:grab}
+.add{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid rgba(245,240,228,.18);margin-bottom:10px;transition:all .35s}
+.add b{display:block;font-size:.95rem}.add span{font-size:.8rem;color:var(--muted)}
+.sw{flex:0 0 auto;width:46px;height:26px;border-radius:99px;background:rgba(245,240,228,.2);position:relative;transition:background .3s,box-shadow .3s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ivory);transition:transform .35s var(--ease)}
+.add[aria-pressed=true]{border-color:var(--g);box-shadow:0 0 28px -8px var(--g),inset 0 0 24px -14px var(--g)}.add[aria-pressed=true] .sw{background:var(--g);box-shadow:0 0 14px var(--g)}.add[aria-pressed=true] .sw::after{transform:translateX(20px);background:#04201C}
+.cur-t{display:inline-flex;padding:4px;border-radius:99px;background:rgba(8,20,24,.5);margin-bottom:16px}.cur-t button{padding:8px 16px;border-radius:99px;font-weight:700;font-size:.85rem;transition:all .3s}.cur-t button[aria-pressed=true]{background:var(--g);color:#04201C;box-shadow:0 0 16px var(--g)}
+.lines{list-style:none;margin-bottom:16px;font-size:.92rem}.lines li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(245,240,228,.1);color:var(--muted)}.lines b{color:var(--ivory);font-weight:600}
+.tot{font-family:var(--disp);font-size:clamp(2.4rem,9vw,3.6rem);line-height:1;font-weight:500;margin:6px 0 4px;background:linear-gradient(90deg,var(--a),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--a) 50%,transparent))}
+.note{font-size:.8rem;color:var(--muted);min-height:1.2em;margin-bottom:14px}
+@media(min-width:860px){.cfg{grid-template-columns:1.2fr 1fr;align-items:start}}
+.closing{padding:40px 20px calc(110px + env(safe-area-inset-bottom,0px));text-align:center}.closing h2{font-family:var(--disp);font-weight:300;font-size:clamp(2rem,7vw,3.6rem);line-height:1.05;max-width:16ch;margin:0 auto 24px}
+footer{padding:0 20px 30px;text-align:center;color:var(--muted);font-size:.82rem}
+/* drawer */
+.scrim{position:fixed;inset:0;z-index:100;background:rgba(4,12,15,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.scrim.open{opacity:1;visibility:visible}
+.drawer{position:fixed;z-index:101;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:560px;max-height:92svh;overflow-y:auto;background:#F5F0E4;color:#0B1B20;border-radius:30px 30px 0 0;padding:12px 22px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);visibility:hidden;transition:transform .6s var(--ease),visibility .6s}.drawer.open{transform:none;visibility:visible}
+.grab{width:44px;height:5px;border-radius:9px;background:rgba(11,27,32,.2);margin:0 auto 16px}.drawer h2{font-family:var(--disp);font-weight:500;font-size:1.7rem;line-height:1.1}.sub{color:rgba(11,27,32,.65);font-size:.92rem;margin:6px 0 18px}
+.x{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(11,27,32,.08);font-size:1.2rem}
+.f{margin-bottom:14px}.f label{display:block;font-weight:700;font-size:.85rem;margin-bottom:7px}
+.drawer input{width:100%;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(11,27,32,.2);background:#fff9;font:inherit;color:#0B1B20;min-height:50px}
+.pv{background:#0B1B20;color:#F5F0E4;border-radius:20px;padding:16px;font-size:.86rem;white-space:pre-wrap;margin-bottom:14px}
+.send{width:100%;background:#1FA855;color:#fff;font-weight:700;padding:16px;border-radius:999px;font-size:1rem}
+.err{color:#B3261E;font-size:.82rem;min-height:1.1em;margin-top:6px}
 @media(min-width:720px){.drawer{bottom:24px;border-radius:30px}}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  html{scroll-behavior:auto}
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}html{scroll-behavior:auto}.rv,.w{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-
-<nav class="nav" aria-label="Main">
-  <a class="brand" href="#top">Vela Sanctuary</a>
-  <ul>
-    <li><a href="#stay">Stay</a></li>
-    <li><a href="#island">The island</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="btn-reserve" type="button" data-open-drawer>Reserve</button>
-</nav>
+<div class="bg"></div><div class="cur" id="cur"></div><div class="bar" id="bar"></div>
+<nav class="nav" aria-label="Main"><a class="brand" href="#top">Vela Sanctuary</a>
+<ul><li><a href="#stay">Stay</a></li><li><a href="#island">The island</a></li><li><a href="#plan">Plan</a></li></ul>
+<button class="btn btn-r" data-mag data-open>Reserve</button></nav>
 
 <main id="top">
-  <section class="hero" id="stay" aria-label="Vela Sanctuary">
-    <div class="stage">
-      <div class="giant" aria-hidden="true">VELA</div>
-      <div class="frame">
-        <img id="imgA" alt="" decoding="async">
-        <img id="imgB" alt="" decoding="async">
-      </div>
-      <div class="tag fade" id="tag">Baa Atoll, Maldives</div>
-    </div>
+<section class="hero" id="stay">
+ <div class="stage" id="stage">
+  <div class="giant" aria-hidden="true"><div class="row r1" id="r1">VELA VELA VELA VELA VELA</div><div class="row r2" id="r2">VELA VELA VELA VELA VELA</div></div>
+  <div class="frame" id="frame"><div class="inner" id="inner"><img id="img" alt=""></div><div class="tag fade" id="tag">Baa Atoll, Maldives</div></div>
+ </div>
+ <div class="headline"><h1 data-split>Twenty-eight villas on a UNESCO biosphere reserve</h1><p>A quiet hotel where the lagoon sets the schedule.</p></div>
+ <div class="dock">
+  <div class="tabs" role="tablist" aria-label="Villas and experiences">
+   <button class="tab" role="tab" aria-selected="true" data-k="beach">Beachfront Pool Villa</button>
+   <button class="tab" role="tab" aria-selected="false" data-k="water">Overwater Horizon Suite</button>
+   <button class="tab" role="tab" aria-selected="false" data-k="sand">Private Sandbank Dining</button>
+  </div>
+  <div class="glass info" data-tilt role="tabpanel" aria-live="polite">
+   <div class="fade" data-f><h2 id="vName"></h2><p id="vDesc"></p></div>
+   <div class="specs fade" data-f id="specs"></div>
+   <div class="rate fade" data-f><div class="rn"><span id="vRate">$0</span><small id="vUnit"></small></div><button class="btn btn-m" data-mag data-open>Reserve this</button></div>
+  </div>
+ </div>
+</section>
 
-    <div class="headline">
-      <h1>Twenty-eight villas on a UNESCO biosphere reserve</h1>
-      <p>A quiet hotel where the lagoon sets the schedule.</p>
-    </div>
+<section class="sec" id="island">
+ <div class="sh"><h2 data-split>The island in numbers</h2></div>
+ <div class="bento">
+  <div class="cell d wide tall rv" data-tilt><div class="big"><span data-n="28">28</span></div><p>Villas and suites, so the beach never feels full.</p></div>
+  <div class="cell iv rv" data-tilt><div class="big"><span data-n="4.9" data-d="1">4.9</span></div><p>Average guest rating across stays.</p></div>
+  <div class="cell ph rv" data-tilt id="reef"><div class="big s">House reef</div><p>Snorkel from the jetty at sunrise.</p></div>
+  <div class="cell ac wide rv" data-tilt><div class="big"><span data-n="35" data-s=" min">35 min</span></div><p>Seaplane from Malé, landing on the lagoon in front of reception.</p></div>
+  <div class="cell iv rv" data-tilt><div class="big"><span data-n="6">6</span></div><p>Dining spots, from sandbank to rooftop.</p></div>
+  <div class="cell d rv" data-tilt><div class="big"><span data-n="0">0</span></div><p>Single-use plastic bottles on the island.</p></div>
+ </div>
+</section>
 
-    <div class="dock">
-      <div class="tabs" role="tablist" aria-label="Villas and experiences">
-        <button class="tab" role="tab" id="tab-beach" aria-selected="true" data-key="beach">Beachfront Pool Villa</button>
-        <button class="tab" role="tab" id="tab-water" aria-selected="false" data-key="water">Overwater Horizon Suite</button>
-        <button class="tab" role="tab" id="tab-sand" aria-selected="false" data-key="sand">Private Sandbank Dining</button>
-      </div>
-      <div class="info" role="tabpanel" aria-live="polite">
-        <div class="info-head fade" data-fade>
-          <h2 id="vName"></h2>
-          <p id="vDesc"></p>
-        </div>
-        <div class="specs fade" data-fade id="specs"></div>
-        <div class="rate fade" data-fade>
-          <div class="rate-n"><span id="vRate"></span><small id="vUnit"></small></div>
-          <button class="btn-main" type="button" data-open-drawer>Reserve this</button>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="plan">
+ <div class="sh"><h2 data-split>Shape your stay</h2></div>
+ <div class="cfg">
+  <div class="glass rv" data-tilt>
+   <div class="ctl"><div class="top"><label for="rN">Nights</label><output id="oN">3</output></div><input type="range" id="rN" min="1" max="14" value="3"></div>
+   <div class="ctl"><div class="top"><label for="rG">Guests</label><output id="oG">2</output></div><input type="range" id="rG" min="1" max="6" value="2"></div>
+   <button class="add" data-ad="plane" aria-pressed="false"><div><b>Seaplane Transfer</b><span>Return flight from Malé, per guest</span></div><i class="sw"></i></button>
+   <button class="add" data-ad="cruise" aria-pressed="false"><div><b>Private Sunset Cruise</b><span>Dhoni with a host, whole group</span></div><i class="sw"></i></button>
+   <button class="add" data-ad="spa" aria-pressed="false"><div><b>Underwater Spa</b><span>90-minute treatment, per guest</span></div><i class="sw"></i></button>
+  </div>
+  <div class="glass rv" data-tilt>
+   <div class="cur-t" role="group" aria-label="Currency"><button data-cur="USD" aria-pressed="true">USD</button><button data-cur="MVR" aria-pressed="false">MVR</button></div>
+   <ul class="lines" id="lines"></ul>
+   <div class="tot" id="tot">$0</div><div class="note" id="note"></div>
+   <button class="btn btn-m" data-mag data-open style="width:100%">Reserve this stay</button>
+  </div>
+ </div>
+</section>
 
-  <section class="section" id="island" aria-labelledby="islandH">
-    <div class="section-head"><h2 id="islandH">The island in numbers</h2></div>
-    <div class="bento">
-      <div class="cell dark wide tall">
-        <div class="big">28</div>
-        <p>Villas and suites, so the beach never feels full.</p>
-      </div>
-      <div class="cell ivory">
-        <div class="big">4.9</div>
-        <p>Average guest rating across stays.</p>
-      </div>
-      <div class="cell photo" id="bentoPhoto" role="img" aria-label="Turquoise lagoon from above">
-        <div class="big" style="font-size:clamp(1.6rem,6vw,2.2rem)">House reef</div>
-        <p>Snorkel from the jetty at sunrise.</p>
-      </div>
-      <div class="cell accent wide">
-        <div class="big">35 min</div>
-        <p>Seaplane from Malé, landing on the lagoon in front of reception.</p>
-      </div>
-      <div class="cell ivory">
-        <div class="big">6</div>
-        <p>Dining spots, from sandbank to rooftop.</p>
-      </div>
-      <div class="cell dark">
-        <div class="big">0</div>
-        <p>Single-use plastic bottles on the island.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing" id="contact">
-    <h2>Tell us when you want to arrive</h2>
-    <button class="btn-main" type="button" data-open-drawer style="padding:16px 34px;font-size:1rem">Reserve on WhatsApp</button>
-  </section>
+<section class="closing"><h2 data-split>Tell us when you want to arrive</h2><button class="btn btn-m" data-mag data-open style="padding:16px 34px">Reserve on WhatsApp</button></section>
 </main>
-
 <footer>Vela Sanctuary, Baa Atoll, Republic of Maldives</footer>
 
-<!-- Reservation drawer -->
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
-  <div class="grab"></div>
-  <button class="close" type="button" id="closeBtn" aria-label="Close reservation">&times;</button>
-  <h2 id="dTitle">Reserve your stay</h2>
-  <p class="sub">Send a ready-made request to our reservations team on WhatsApp.</p>
-
-  <div class="field">
-    <span class="lab" id="chooseLab">Villa or experience</span>
-    <div class="chips" role="group" aria-labelledby="chooseLab" id="chips"></div>
-  </div>
-
-  <div class="row">
-    <div class="field">
-      <label for="checkin">Check-in date</label>
-      <input type="date" id="checkin">
-    </div>
-    <div class="field">
-      <span class="lab" id="gLab">Guests</span>
-      <div class="stepper" role="group" aria-labelledby="gLab">
-        <button type="button" id="gMinus" aria-label="Fewer guests">&minus;</button>
-        <output id="gOut" aria-live="polite">2</output>
-        <button type="button" id="gPlus" aria-label="More guests">+</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="field" id="nightsField">
-    <span class="lab" id="nLab">Nights</span>
-    <div class="stepper" role="group" aria-labelledby="nLab">
-      <button type="button" id="nMinus" aria-label="Fewer nights">&minus;</button>
-      <output id="nOut" aria-live="polite">3</output>
-      <button type="button" id="nPlus" aria-label="More nights">+</button>
-    </div>
-  </div>
-
-  <div class="field">
-    <label for="gname">Your name</label>
-    <input type="text" id="gname" placeholder="Full name" autocomplete="name">
-    <div class="err" id="err" role="alert"></div>
-  </div>
-
-  <div class="preview"><em>Your message</em><span id="msg"></span></div>
-  <div class="total"><span id="totLabel">Estimated total</span><span id="totVal"></span></div>
-
-  <button class="send" type="button" id="sendBtn">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.27-1.38A9.93 9.93 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.52.07-1.17.1-1.88-.12-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.52.25.6.85 2.06.92 2.2.08.16.12.33.02.52-.1.2-.15.32-.3.5l-.45.52c-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.82 2.02.97.3.15.5.22.57.35.08.12.08.72-.17 1.42Z"/></svg>
-    Send on WhatsApp
-  </button>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dT" aria-hidden="true">
+ <div class="grab"></div><button class="x" id="x" aria-label="Close">&times;</button>
+ <h2 id="dT">Reserve your stay</h2><p class="sub" id="dS"></p>
+ <div class="f"><label for="ci">Check-in date</label><input type="date" id="ci"><div class="err" id="err" role="alert"></div></div>
+ <div class="f"><label for="nm">Your name</label><input type="text" id="nm" placeholder="Full name" autocomplete="name"></div>
+ <div class="pv" id="pv"></div>
+ <button class="send" id="send">Send on WhatsApp</button>
 </aside>
 
 <script>
 (function(){
-  "use strict";
-  var WA = "9607000000";
-  var U = function(id){ return "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=1100&q=80"; };
-
-  var VILLAS = {
-    beach: {
-      name: "Beachfront Pool Villa",
-      short: "Beachfront Pool Villa",
-      tag: "Steps from the sand",
-      accent: "#E8B76F", ink: "#1A1206",
-      desc: "Stand-alone villa with a private pool, an outdoor shower and a gate that opens straight onto the beach.",
-      specs: [["185 m²","Living space"],["9 m","Private pool"],["3","Guests, maximum"],["King","Bed"]],
-      rate: 1450, unit: "per night", per: "night", maxG: 3,
-      imgs: ["photo-1573843981267-be1999ff37cd","photo-1506929562872-bb421503ef21","photo-1520454974749-611b7248ffdb"]
-    },
-    water: {
-      name: "Overwater Horizon Suite",
-      short: "Overwater Horizon Suite",
-      tag: "Over the lagoon",
-      accent: "#5FD1C4", ink: "#04201C",
-      desc: "A suite on stilts facing sunrise, with a glass floor panel, a sun deck and a ladder into the lagoon.",
-      specs: [["240 m²","Living space"],["42 m²","Sun deck"],["2","Guests, maximum"],["Glass","Floor panel"]],
-      rate: 2280, unit: "per night", per: "night", maxG: 2,
-      imgs: ["photo-1514282401047-d79a71a590e8","photo-1512100356356-de1b84283e18","photo-1439066615861-d1af74d74000"]
-    },
-    sand: {
-      name: "Private Sandbank Dining",
-      short: "Private Sandbank Dining",
-      tag: "Just the two of you",
-      accent: "#FF9A76", ink: "#2A0F06",
-      desc: "A boat takes you to an uninhabited sandbank for a five-course dinner at sunset, with a host and a torch-lit table.",
-      specs: [["5","Courses"],["2","Guests, maximum"],["20 min","Boat transfer"],["Sunset","Seating time"]],
-      rate: 890, unit: "per couple", per: "couple", maxG: 2, experience: true,
-      imgs: ["photo-1507525428034-b723cf961d3e","photo-1519046904884-53103b34b206","photo-1506929562872-bb421503ef21"]
-    }
-  };
-  var ORDER = ["beach","water","sand"];
-  var current = "beach";
-
-  var root = document.documentElement;
-  var $ = function(s){ return document.querySelector(s); };
-  var money = function(n){ return "$" + n.toLocaleString("en-US"); };
-
-  /* ---------- Image crossfade with fallback chain ---------- */
-  var imgs = [$("#imgA"), $("#imgB")], front = 0, token = 0;
-  function loadInto(el, list, i, t, done){
-    if(i >= list.length){ done(false); return; }
-    var probe = new Image();
-    probe.onload = function(){ if(t !== token) return; el.src = probe.src; done(true); };
-    probe.onerror = function(){ if(t !== token) return; loadInto(el, list, i + 1, t, done); };
-    probe.src = U(list[i]);
-  }
-  function showImage(key, instant){
-    var t = ++token, next = 1 - front, el = imgs[next];
-    loadInto(el, VILLAS[key].imgs, 0, t, function(ok){
-      if(!ok) return;
-      el.alt = VILLAS[key].name + " at Vela Sanctuary";
-      el.classList.add("on");
-      imgs[front].classList.remove("on");
-      front = next;
-    });
-  }
-
-  /* ---------- Switcher ---------- */
-  function paintText(key){
-    var v = VILLAS[key];
-    $("#vName").textContent = v.name;
-    $("#vDesc").textContent = v.desc;
-    $("#vRate").textContent = money(v.rate);
-    $("#vUnit").textContent = v.unit;
-    $("#tag").textContent = v.tag;
-    $("#specs").innerHTML = v.specs.map(function(s){
-      return '<div class="spec"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>';
-    }).join("");
-  }
-  function setTheme(v){
-    root.style.setProperty("--accent", v.accent);
-    root.style.setProperty("--accent-ink", v.ink);
-    var m = document.querySelector('meta[name="theme-color"]');
-  }
-  function select(key, first){
-    current = key;
-    var v = VILLAS[key];
-    document.querySelectorAll(".tab").forEach(function(t){
-      t.setAttribute("aria-selected", t.dataset.key === key ? "true" : "false");
-    });
-    setTheme(v);
-    showImage(key);
-    var fades = document.querySelectorAll("[data-fade],#tag");
-    if(first){ paintText(key); syncDrawer(); return; }
-    fades.forEach(function(f){ f.classList.add("out"); });
-    setTimeout(function(){
-      paintText(key);
-      fades.forEach(function(f){ f.classList.remove("out"); });
-      syncDrawer();
-    }, 220);
-  }
-  document.querySelectorAll(".tab").forEach(function(t, i){
-    t.addEventListener("click", function(){ if(t.dataset.key !== current) select(t.dataset.key); });
-    t.addEventListener("keydown", function(e){
-      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if(!d) return;
-      var n = (i + d + 3) % 3, tabs = document.querySelectorAll(".tab");
-      tabs[n].focus(); tabs[n].click();
-    });
-  });
-
-  /* ---------- Bento photo (with safe fallback) ---------- */
-  (function(){
-    var p = new Image(), el = $("#bentoPhoto");
-    p.onload = function(){ el.style.backgroundImage = "url(" + p.src + ")"; };
-    p.src = U("photo-1512100356356-de1b84283e18");
-  })();
-
-  /* ---------- Drawer ---------- */
-  var drawer = $("#drawer"), scrim = $("#scrim"), lastFocus = null;
-  var state = { guests: 2, nights: 3 };
-  var chips = $("#chips");
-  chips.innerHTML = ORDER.map(function(k){
-    return '<button type="button" class="chip" data-key="' + k + '" aria-pressed="false">' + VILLAS[k].short + '</button>';
-  }).join("");
-
-  var checkin = $("#checkin"), gname = $("#gname");
-  (function(){
-    var d = new Date(), pad = function(n){ return String(n).padStart(2, "0"); };
-    var iso = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-    checkin.min = iso;
-  })();
-
-  function fmtDate(s){
-    if(!s) return "[date to confirm]";
-    var p = s.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
-    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
-  }
-  function buildMessage(){
-    var v = VILLAS[current], g = state.guests;
-    var lines = ["Hello Vela Sanctuary, I would like to reserve:", ""];
-    lines.push("Selection: " + v.name);
-    lines.push((v.experience ? "Date: " : "Check-in: ") + fmtDate(checkin.value));
-    if(!v.experience) lines.push("Nights: " + state.nights);
-    lines.push("Guests: " + g);
-    lines.push("Rate shown: " + money(v.rate) + " " + v.unit);
-    if(gname.value.trim()) lines.push("Name: " + gname.value.trim());
-    lines.push("", "Please confirm availability. Thank you.");
-    return lines.join("\n");
-  }
-  function syncDrawer(){
-    var v = VILLAS[current];
-    chips.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c.dataset.key === current ? "true" : "false"); });
-    if(state.guests > v.maxG) state.guests = v.maxG;
-    $("#gOut").textContent = state.guests;
-    $("#nOut").textContent = state.nights;
-    $("#gPlus").disabled = state.guests >= v.maxG;
-    $("#gMinus").disabled = state.guests <= 1;
-    $("#nMinus").disabled = state.nights <= 1;
-    $("#nPlus").disabled = state.nights >= 21;
-    $("#nightsField").style.display = v.experience ? "none" : "";
-    $("#totLabel").textContent = v.experience ? "Experience rate" : "Estimated total, " + state.nights + (state.nights === 1 ? " night" : " nights");
-    $("#totVal").textContent = money(v.experience ? v.rate : v.rate * state.nights);
-    $("#msg").textContent = buildMessage();
-  }
-  function openDrawer(){
-    lastFocus = document.activeElement;
-    syncDrawer();
-    scrim.classList.add("open");
-    drawer.classList.add("open");
-    drawer.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    setTimeout(function(){ checkin.focus({ preventScroll: true }); }, 350);
-  }
-  function closeDrawer(){
-    scrim.classList.remove("open");
-    drawer.classList.remove("open");
-    drawer.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if(lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  document.querySelectorAll("[data-open-drawer]").forEach(function(b){ b.addEventListener("click", openDrawer); });
-  $("#closeBtn").addEventListener("click", closeDrawer);
-  scrim.addEventListener("click", closeDrawer);
-  document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
-    if(e.key === "Tab" && drawer.classList.contains("open")){
-      var f = drawer.querySelectorAll("button:not([disabled]),input,[tabindex]:not([tabindex='-1'])");
-      if(!f.length) return;
-      var a = f[0], z = f[f.length - 1];
-      if(e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); }
-      else if(!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); }
-    }
-  });
-  chips.addEventListener("click", function(e){
-    var c = e.target.closest(".chip");
-    if(!c) return;
-    select(c.dataset.key, false);
-    syncDrawer();
-  });
-  $("#gPlus").onclick = function(){ if(state.guests < VILLAS[current].maxG){ state.guests++; syncDrawer(); } };
-  $("#gMinus").onclick = function(){ if(state.guests > 1){ state.guests--; syncDrawer(); } };
-  $("#nPlus").onclick = function(){ if(state.nights < 21){ state.nights++; syncDrawer(); } };
-  $("#nMinus").onclick = function(){ if(state.nights > 1){ state.nights--; syncDrawer(); } };
-  checkin.addEventListener("input", function(){ $("#err").textContent = ""; syncDrawer(); });
-  gname.addEventListener("input", syncDrawer);
-  $("#sendBtn").addEventListener("click", function(){
-    if(!checkin.value){
-      $("#err").textContent = "Choose a check-in date so we can check availability.";
-      checkin.focus();
-      return;
-    }
-    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildMessage());
-    window.open(url, "_blank", "noopener");
-  });
-
-  select("beach", true);
+"use strict";
+var WA="9607000000",RATE=15.42,RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var U=function(i){return "https://images.unsplash.com/"+i+"?auto=format&fit=crop&w=1100&q=80"};
+var V={
+beach:{n:"Beachfront Pool Villa",tag:"Steps from the sand",c1:"#0B1B20",c2:"#16363A",a:"#FFC76B",g:"#3FE0D0",ai:"#1A1206",d:"Stand-alone villa with a private pool, an outdoor shower and a gate that opens onto the beach.",sp:[["185 m²","Living space"],["9 m","Private pool"],["3","Guests, comfortably"],["King","Bed"]],r:1450,u:"per night",max:3,over:"Above 3 guests we pair adjoining villas.",im:["photo-1573843981267-be1999ff37cd","photo-1506929562872-bb421503ef21","photo-1520454974749-611b7248ffdb"]},
+water:{n:"Overwater Horizon Suite",tag:"Over the lagoon",c1:"#061826",c2:"#0B3350",a:"#5FF0DC",g:"#6BA8FF",ai:"#04201C",d:"A suite on stilts facing sunrise, with a glass floor panel, a sun deck and a ladder into the lagoon.",sp:[["240 m²","Living space"],["42 m²","Sun deck"],["2","Guests, comfortably"],["Glass","Floor panel"]],r:2280,u:"per night",max:2,over:"Above 2 guests we add a second suite.",im:["photo-1514282401047-d79a71a590e8","photo-1512100356356-de1b84283e18","photo-1439066615861-d1af74d74000"]},
+sand:{n:"Private Sandbank Dining",tag:"Just the two of you",c1:"#1B0F16",c2:"#3A1C24",a:"#FF9A76",g:"#FFD27A",ai:"#2A0F06",ex:1,d:"A boat takes you to an uninhabited sandbank for a five-course dinner at sunset, with a host and a torch-lit table.",sp:[["5","Courses"],["2","Guests per table"],["20 min","Boat transfer"],["Sunset","Seating time"]],r:890,u:"per couple",max:2,over:"Above 2 guests we set extra tables.",im:["photo-1507525428034-b723cf961d3e","photo-1519046904884-53103b34b206","photo-1506929562872-bb421503ef21"]}};
+var AD={plane:{n:"Seaplane Transfer",p:280,g:1},cruise:{n:"Private Sunset Cruise",p:360,g:0},spa:{n:"Underwater Spa",p:240,g:1}};
+var S={k:"beach",nights:3,guests:2,cur:"USD",ad:{}},root=document.documentElement;
+function fmt(v){return S.cur==="USD"?"$"+Math.round(v).toLocaleString("en-US"):"MVR "+Math.round(v*RATE).toLocaleString("en-US")}
+function tween(el,to,fmtf){fmtf=fmtf||fmt;var from=el._v||0,t0=performance.now();cancelAnimationFrame(el._r);
+ if(RM){el._v=to;el.textContent=fmtf(to);return}
+ (function f(t){var k=Math.min(1,(t-t0)/800);k=1-Math.pow(1-k,3);el._v=from+(to-from)*k;el.textContent=fmtf(el._v);if(k<1)el._r=requestAnimationFrame(f)})(t0)}
+/* split words */
+$$("[data-split]").forEach(function(h){var i=0;h.setAttribute("aria-label",h.textContent);
+ h.innerHTML=h.textContent.split(" ").map(function(w){return '<span class="w" aria-hidden="true" style="--i:'+(i++)+'">'+w+"&nbsp;</span>"}).join("");
+ h.classList.add("sp")});
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;
+ t.classList.add("in");io.unobserve(t);
+ $$("[data-n]").forEach(function(n){if(t.contains(n)&&!n._d)count(n)})})},{threshold:.2});
+$$(".rv,[data-split]").forEach(function(e){io.observe(e)});
+function count(n){n._d=1;var to=+n.dataset.n,d=+(n.dataset.d||0),s=n.dataset.s||"";tween(n,to,function(v){return v.toFixed(d)+s})}
+requestAnimationFrame(function(){$("[data-split]").classList.add("in")});
+/* image flip */
+var img=$("#img"),inner=$("#inner"),tok=0,first=true;
+function chain(list,i,t,ok){if(i>=list.length)return;var p=new Image();p.onload=function(){if(t===tok)ok(p.src)};p.onerror=function(){if(t===tok)chain(list,i+1,t,ok)};p.src=U(list[i])}
+function setImg(k){var t=++tok;chain(V[k].im,0,t,function(src){
+ if(first||RM){first=false;img.src=src;img.alt=V[k].n+" at Vela Sanctuary";img.classList.add("on");return}
+ var o=inner.animate([{transform:"rotateY(0) scale(1)",filter:"brightness(1)"},{transform:"rotateY(-90deg) scale(1.2)",filter:"brightness(.35)"}],{duration:380,easing:"ease-in",fill:"forwards"});
+ o.onfinish=function(){img.src=src;img.alt=V[k].n+" at Vela Sanctuary";
+  inner.animate([{transform:"rotateY(90deg) scale(1.25)",filter:"brightness(.35)"},{transform:"rotateY(0) scale(1)",filter:"brightness(1)"}],{duration:700,easing:"cubic-bezier(.22,.8,.2,1)",fill:"forwards"})}})}
+/* theme + text */
+function paint(){var v=V[S.k];$("#vName").textContent=v.n;$("#vDesc").textContent=v.d;$("#vUnit").textContent=v.u;$("#tag").textContent=v.tag;
+ $("#specs").innerHTML=v.sp.map(function(s){return "<div class=spec><b>"+s[0]+"</b><span>"+s[1]+"</span></div>"}).join("");calc()}
+function theme(v){["c1","c2","a","g","ai"].forEach(function(p){root.style.setProperty("--"+p,v[p])});
+ $('meta[name="theme-color"]').content=v.c1}
+function pick(k,init){S.k=k;var v=V[k];$$(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.k===k)});
+ theme(v);setImg(k);
+ var f=$$("[data-f],#tag");if(init){paint();return}
+ f.forEach(function(e){e.classList.add("out")});setTimeout(function(){paint();f.forEach(function(e){e.classList.remove("out")})},230)}
+$$(".tab").forEach(function(t,i,a){t.onclick=function(){if(t.dataset.k!==S.k)pick(t.dataset.k)};
+ t.onkeydown=function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){var n=a[(i+d+3)%3];n.focus();n.click()}}});
+/* configurator */
+function total(){var v=V[S.k],L=[],sum=0;
+ var base=v.ex?v.r:v.r*S.nights;L.push([v.ex?v.n+", "+S.guests+" guests":v.n+", "+S.nights+(S.nights>1?" nights":" night"),base]);sum+=base;
+ Object.keys(S.ad).forEach(function(k){if(!S.ad[k])return;var a=AD[k],p=a.g?a.p*S.guests:a.p;L.push([a.n+(a.g?" × "+S.guests:""),p]);sum+=p});return{L:L,sum:sum}}
+function calc(){var v=V[S.k],t=total();
+ $("#lines").innerHTML=t.L.map(function(l){return "<li><span>"+l[0]+"</span><b>"+fmt(l[1])+"</b></li>"}).join("");
+ tween($("#tot"),t.sum);tween($("#vRate"),v.r);
+ $("#note").textContent=S.guests>v.max?v.over:(v.ex?"Priced per couple for the evening.":"Taxes and service charge are confirmed on booking.");
+ $("#rN").disabled=!!v.ex;$("#oN").textContent=v.ex?"Evening":S.nights;$("#oG").textContent=S.guests;
+ [["#rN"],["#rG"]].forEach(function(r){var e=$(r[0]);e.style.setProperty("--p",((e.value-e.min)/(e.max-e.min)*100)+"%")});pv()}
+$("#rN").oninput=function(){S.nights=+this.value;calc()};$("#rG").oninput=function(){S.guests=+this.value;calc()};
+$$("[data-ad]").forEach(function(b){b.onclick=function(){var k=b.dataset.ad;S.ad[k]=!S.ad[k];b.setAttribute("aria-pressed",!!S.ad[k]);calc()}});
+$$("[data-cur]").forEach(function(b){b.onclick=function(){S.cur=b.dataset.cur;$$("[data-cur]").forEach(function(c){c.setAttribute("aria-pressed",c===b)});$("#vRate")._v=0;calc()}});
+/* drawer */
+var dr=$("#drawer"),sc=$("#scrim"),ci=$("#ci"),nm=$("#nm"),lf;
+(function(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};ci.min=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())})();
+function msg(){var v=V[S.k],t=total(),ad=Object.keys(S.ad).filter(function(k){return S.ad[k]}).map(function(k){return AD[k].n});
+ var dt=ci.value?new Date(ci.value+"T00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long",year:"numeric"}):"[date to confirm]";
+ var L=["Hello Vela Sanctuary, I would like to reserve:","","Selection: "+v.n,(v.ex?"Date: ":"Check-in: ")+dt];
+ if(!v.ex)L.push("Nights: "+S.nights);L.push("Guests: "+S.guests);if(ad.length)L.push("Add-ons: "+ad.join(", "));
+ L.push("Estimated total: $"+Math.round(t.sum).toLocaleString("en-US")+" (about MVR "+Math.round(t.sum*RATE).toLocaleString("en-US")+")");
+ if(nm.value.trim())L.push("Name: "+nm.value.trim());L.push("","Please confirm availability. Thank you.");return L.join("\n")}
+function pv(){$("#pv").textContent=msg();$("#dS").textContent=V[S.k].n}
+function open(){lf=document.activeElement;pv();sc.classList.add("open");dr.classList.add("open");dr.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(function(){ci.focus({preventScroll:true})},400)}
+function shut(){sc.classList.remove("open");dr.classList.remove("open");dr.setAttribute("aria-hidden","true");document.body.style.overflow="";lf&&lf.focus&&lf.focus()}
+$$("[data-open]").forEach(function(b){b.addEventListener("click",open)});$("#x").onclick=shut;sc.onclick=shut;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&dr.classList.contains("open"))shut()});
+ci.oninput=function(){$("#err").textContent="";pv()};nm.oninput=pv;
+$("#send").onclick=function(){if(!ci.value){$("#err").textContent="Choose a check-in date so we can check availability.";ci.focus();return}
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg()),"_blank","noopener")};
+/* reef photo */
+(function(){var p=new Image();p.onload=function(){$("#reef").style.backgroundImage="linear-gradient(to top,rgba(8,20,24,.9),rgba(8,20,24,.15) 75%),url("+p.src+")"};p.src=U("photo-1512100356356-de1b84283e18")})();
+/* cards: spotlight + 3D tilt */
+$$("[data-tilt]").forEach(function(c){c.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ c.style.setProperty("--mx",x+"px");c.style.setProperty("--my",y+"px");
+ if(!RM&&c.classList.contains("in")||c.classList.contains("info"))c.style.transform="perspective(800px) rotateX("+((.5-y/r.height)*8)+"deg) rotateY("+((x/r.width-.5)*10)+"deg) translateZ(0)"});
+ c.addEventListener("pointerleave",function(){c.style.transform=""})});
+/* magnetic buttons */
+$$("[data-mag]").forEach(function(b){b.addEventListener("pointermove",function(e){if(e.pointerType==="touch"||RM)return;var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.25)+"px,"+((e.clientY-r.top-r.height/2)*.35)+"px)"});b.addEventListener("pointerleave",function(){b.style.transform=""})});
+/* kinetic loop */
+var tx=0,ty=0,cx=0,cy=0,cs=0,mx=0,my=0,gx=0,gy=0,fr=$("#frame"),r1=$("#r1"),r2=$("#r2"),bar=$("#bar"),cur=$("#cur");
+var cl=function(v,a,b){return Math.max(a,Math.min(b,v))};
+addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;tx=(e.clientX/innerWidth-.5)*26;ty=-(e.clientY/innerHeight-.5)*20;mx=e.clientX;my=e.clientY;cur.style.opacity=1});
+addEventListener("deviceorientation",function(e){if(e.gamma==null)return;tx=cl(e.gamma,-30,30)*.6;ty=cl((e.beta||50)-50,-30,30)*-.4});
+addEventListener("touchend",function(){if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission&&!addEventListener._p){addEventListener._p=1;try{DeviceOrientationEvent.requestPermission()}catch(_){}}},{passive:true});
+(function loop(){var W=innerWidth,H=innerHeight,y=scrollY,max=document.documentElement.scrollHeight-H;
+ var k=RM?1:.1;cs+=(y-cs)*k;cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;gx+=(mx-gx)*.12;gy+=(my-gy)*.12;
+ var p=cl(cs/H,0,1),sv=RM?0:cs;
+ r1.style.transform="translate3d("+(-.25*W-sv*.7)+"px,0,0)";r2.style.transform="translate3d("+(-1.2*W+sv*.7)+"px,0,0)";
+ if(!RM)fr.style.transform="rotateX("+(cy+p*10)+"deg) rotateY("+(cx+(p*8))+"deg) scale("+(1+p*.45)+")";
+ bar.style.transform="scaleX("+(max>0?cl(y/max,0,1):0)+")";cur.style.transform="translate3d("+gx+"px,"+gy+"px,0)";
+ requestAnimationFrame(loop)})();
+pick("beach",true);
 })();
 </script>
 </body>
